@@ -1,0 +1,26 @@
+<mvc:View
+    controllerName="com.mandeepology.zcovid19app.controller.ListView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page2"
+        title="{i18n>title}"
+        showHeader="false"
+    >
+        <List
+            id="myList"
+            mode="None"
+            headerText="Total Cases: {latestCountModel>/data/summary/total}"
+            items="{latestCountModel>/data/regional}"
+        >
+            <items>
+                <StandardListItem
+                    title="{latestCountModel>loc}"
+                    description="Total Cases: {latestCountModel>totalConfirmed}"
+                    info="Deaths: {latestCountModel>deaths}"
+                />
+            </items>
+        </List>
+    </Page>
+</mvc:View>

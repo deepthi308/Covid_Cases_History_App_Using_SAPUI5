@@ -1,0 +1,75 @@
+<mvc:View
+    controllerName="com.mandeepology.zcovid19app.controller.FirstView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+        showHeader="false"
+        enableScrolling="false"
+    >
+        <VBox height="100vh">
+            <HBox
+                height="50px"
+                gap="20px"
+                alignItems="Center"
+                justifyContent="Center"
+            >
+                <Button
+                    text="Latest Count By List"
+                    press="onPressList"
+                />
+                <Button
+                    text="Latest Count By Graph"
+                    press="onPressGraph"
+                />
+            </HBox>
+            <viz:VizFrame
+                id="idVizFrame"
+                uiConfig="{applicationSet:'fiori'}"
+                height="81vh"
+                width="100%"
+                vizType='line'
+            >
+                <viz:dataset>
+                    <viz.data:FlattenedDataset data="{/data}">
+                        <viz.data:dimensions>
+                            <viz.data:DimensionDefinition
+                                name="day"
+                                value="{day}"
+                            />
+                        </viz.data:dimensions>
+                        <viz.data:measures>
+                            <viz.data:MeasureDefinition
+                                name="total"
+                                value="{summary/total}"
+                            />
+                        </viz.data:measures>
+                    </viz.data:FlattenedDataset>
+                </viz:dataset>
+
+                <viz:feeds>
+                    <viz.feeds:FeedItem
+                        id='valueAxisFeed'
+                        uid="valueAxis"
+                        type="Measure"
+                        values="total"
+                    />
+                    <viz.feeds:FeedItem
+                        id='categoryAxisFeed'
+                        uid="categoryAxis"
+                        type="Dimension"
+                        values="day"
+                    />
+                </viz:feeds>
+                <viz:dependents>
+                    <viz:Popover id="idPopOver" />
+                </viz:dependents>
+            </viz:VizFrame>
+        </VBox>
+    </Page>
+</mvc:View>

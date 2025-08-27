@@ -1,0 +1,129 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.mandeepology.zcovid19app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.5",
+      "toolsId": "a69eb47b-78bf-4655-b44c-3bce97ea592f"
+    },
+    "dataSources": {
+      "covidDataSource": {
+        "type": "JSON",
+        "uri": "./model/data.json"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.139.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.mandeepology.zcovid19app.i18n.i18n"
+        }
+      },
+      "CovidModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "dataSource": "covidDataSource"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.mandeepology.zcovid19app.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteFirstView",
+          "pattern": ":?query:",
+          "target": [
+            "TargetFirstView"
+          ]
+        },
+        {
+          "name": "RouteSecondView",
+          "pattern": "latestcount-list",
+          "target": [
+            "TargetSecondView"
+          ]
+        },
+        {
+          "name": "RouteThirdView",
+          "pattern": "latestcount-graph",
+          "target": [
+            "TargetThirdView"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetFirstView": {
+          "id": "FirstView",
+          "name": "FirstView"
+        },
+        "TargetSecondView": {
+          "id": "ListView",
+          "name": "ListView"
+        },
+        "TargetThirdView": {
+          "id": "GraphView",
+          "name": "GraphView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.mandeepology.zcovid19app.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
